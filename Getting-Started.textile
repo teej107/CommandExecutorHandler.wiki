@@ -16,7 +16,7 @@ h6. Executable annotation
 Example:
 <pre><code>@Executable(command = "slay self", permission = "tutorial.slay.self", usage = Executable.COMMAND, noPermissionMessage = "You don't have permission to use this command", wrongSenderTypeMessage = "Only players can use this command")</code></pre>
 
-# <code>command</code> in Executable must always be defined. This is your command _without the slash_ with each argument separated by a single space. 
+# <code>command</code> must always be defined. This is your command _without the slash_ with each argument separated by a single space. 
 # <code>permission</code> is optional. This defines the required permission to run this exact command and its arguments. The permission defined for a command in the plugin.yml (if any) will always come first.
 #  <code>usage</code> is optional. The command usage will show if the an argument can't be parsed and if there is no "IParseFailListener":https://github.com/teej107/CommandExecutorHandler/blob/master/src/com/teej107/executorhandler/IParseFailListener.java defined to notify the command sender.
 # <code>noPermissionMessage</code> is optional. This defines the message that will be sent when a command sender who doesn't have the required permission attempts to run the command.
