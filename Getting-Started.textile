@@ -35,7 +35,7 @@ Example:
 	}</code></pre>
 
 # The command method must return a boolean. This is equivalent of returning _true_ or _false_ in Bukkit's "onCommand":https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/command/CommandExecutor.java method.
-# The command method must have at least one parameter that is either an instance of  "CommandSender":https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/command/CommandSender.java or CommandSender itself. This has to be the first parameter of the method arguments. Doing this defines who can run the command whether its Player, ConsoleCommandSender, CommandSender, etc...
+# The command method must have at least one parameter that is either an instance of  "CommandSender":https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/command/CommandSender.java or CommandSender itself. This has to be the first parameter of the method arguments. Doing this defines who can run the command whether it's Player, ConsoleCommandSender, CommandSender, etc...
 
 Full Example:
 <pre><code>	@Executable(command = "slay self", permission = "tutorial.slay.self", usage = Executable.COMMAND, noPermissionMessage = "You don't have permission to use this command", wrongSenderTypeMessage = "Only players can use this command")
