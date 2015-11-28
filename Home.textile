@@ -2,6 +2,10 @@ h1. Source
 
 "https://github.com/teej107/CommandExecutorHandler":https://github.com/teej107/CommandExecutorHandler
 
+h1. Jar download
+
+"https://github.com/teej107/CommandExecutorHandler/releases":https://github.com/teej107/CommandExecutorHandler/releases
+
 h1. Getting Started
 
 Includes basic commands tutorial
