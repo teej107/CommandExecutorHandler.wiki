@@ -1,0 +1,1 @@
+[https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands](https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands)
