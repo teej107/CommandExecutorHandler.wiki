@@ -58,3 +58,6 @@ handler.registerCommands(new Tutorial());</code></pre>
 
 # The constructor of the ExecutorHandler requires a "JavaPlugin":https://github.com/Bukkit/Bukkit/blob/master/src/main/java/org/bukkit/plugin/java/JavaPlugin.java instance.
 # call the <code>registerCommands</code> method supplying an instance of an ICommand class containing the commands.
+
+h3. Advanced Commands
+"https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands":https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands
