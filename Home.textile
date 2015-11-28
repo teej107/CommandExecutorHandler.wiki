@@ -6,4 +6,5 @@ Includes basic commands tutorial
 "https://github.com/teej107/CommandExecutorHandler/wiki/Getting-Started":https://github.com/teej107/CommandExecutorHandler/wiki/Getting-Started
 
 h1. Advanced Commands
+
 "https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands":https://github.com/teej107/CommandExecutorHandler/wiki/Advanced-Commands
