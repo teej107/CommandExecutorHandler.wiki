@@ -46,7 +46,7 @@ Full Example:
 		return true;
 	}
 </code></pre>
-You may have multiple command methods in the class implementing ICommand.
+*You may have multiple commands in the class implementing ICommand.*
 
 h6. Registering the command
 
