@@ -1,6 +1,6 @@
 Download the Jar file "here":https://github.com/teej107/CommandExecutorHandler/releases
 
-Make sure you add it as a dependency and don't forget to include the compile output of CommandExecutorHandler in your plugin jar. This is just a library. It is not a plugin!
+Make sure you add it as a dependency in your IDE and don't forget to include the compile output of CommandExecutorHandler in your plugin jar. This is just a library. It is not a plugin!
 
 h2. Creating a command
 
