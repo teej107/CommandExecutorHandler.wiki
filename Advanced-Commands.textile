@@ -1,0 +1,111 @@
+Commands can be as simple as what was demonstrated in the "Getting Started":https://github.com/teej107/CommandExecutorHandler/wiki/Getting-Started tutorial
+<pre><code>@Executable(command = "slay self")
+public boolean selectivePlay(Player player)
+{
+	player.playEffect(EntityEffect.HURT);
+	player.setHealth(0);
+	return true;
+}</code></pre>
+
+h6. Parsing arguments
+
+Some commands may require parsing certain arguments into the preferred Object or primitive to use.
+
+Lets use this command here as an example:
+<code>/sethealth <player> <double></code>
+It will set the given player's health to the double given in the command.
+
+Here is what the command method would look like for the command.
+<pre><code>	@Executable(command = "sethealth @ @")
+	public boolean setHealth(CommandSender sender, Player player, double health)
+	{
+		player.setHealth(Math.max(health, 0));
+		return true;
+	}</code></pre>
+
+# Each argument that has to be parsed is defined as *@* while defining the command in the Executable annotation.
+# The number of *@* 's defined in the command must match the number of parameters in the method starting after the first parameter. 
+# The _n_ 'th *@* will be parsed and passed to the _n_ 'th parameter starting after the first parameter of the method.
+
+This library supports the parsing to these Objects/primitives:
+* int
+* boolean
+* double
+* "String":http://docs.oracle.com/javase/7/docs/api/java/lang/String.html
+* "Material":http://jd.bukkit.org/org/bukkit/Material.html
+* "Player":http://jd.bukkit.org/org/bukkit/entity/Player.html
+* "OfflinePlayer":http://jd.bukkit.org/org/bukkit/OfflinePlayer.html
+
+If there is no parser for an Object, a NullPointerException will be thrown while executing that command. 
+
+Adding/Overriding a parser is very simple and there are 3 ways to do it.
+
+"*AbstractObjectParser*":https://github.com/teej107/CommandExecutorHandler/blob/master/src/com/teej107/executorhandler/parser/AbstractObjectParser.java
+Here is an example for parsing a float.
+<pre><code>public class FloatParser extends AbstractObjectParser<Float>
+{
+	@Override
+	public Float parse(String s)
+	{
+		try
+		{
+			return Float.parseFloat(s);
+		}
+		catch (NumberFormatException e) {}
+		return null;
+	}
+        
+	@Override
+	public void onParseFailed(CommandSender sender, String s)
+	{
+		sender.sendMessage(s + " cannot be parsed to a floating point number");
+	}
+}
+</code></pre>
+
+# The class has two methods that must be overridden.
+# The parse method must return an instance of the Object of the same type that is defined in the class's type parameters.
+# If a String failed to parse, you must return null.
+# The onParseFailed method is used to notify the CommandSender that the inputted argument can't be parsed.
+
+"*IObjectParser*":https://github.com/teej107/CommandExecutorHandler/blob/master/src/com/teej107/executorhandler/IObjectParser.java
+AbstractObjectParser implements the IObjectParser interface. The AbstractObjectParser class is provided for convenience.  
+
+Registering any IObjectParser can be done through the "ObjectParserManager":https://github.com/teej107/CommandExecutorHandler/blob/master/src/com/teej107/executorhandler/ObjectParserManager.java
+Here is an example using the FloatParser:
+<pre><code>ExecutorHandler cf = new ExecutorHandler(myJavaPluginInstance);
+ObjectParserManager objectParserManager = cf.getObjectParserManager();
+objectParserManager.addParser(float.class, new FloatParser());</code></pre>
+
+The last and final way to add an IObjectParser doesn't need an ObjectParserManager.
+Here is an example:
+<pre><code>	@Parser(parseFailedMessage = Parser.OBJECT + " is not a Plugin")
+	public Plugin pluginParser(String s)
+	{
+		return Bukkit.getPluginManager().getPlugin(s);
+	}</code></pre>
+
+# The Parser annotation is required for the parser to be added.
+# <code>parseFailedMessage</code> is optional. This is the message that will be sent to the CommandSender if the object failed to parse. <code>Parser.OBJECT</code> will be replaced with the String that was attempted to be parsed.
+# The method return type must be the Object type that is going to be returned. It cannot be void!
+# The method can only have one parameter and it must be String.
+
+To register the parser, just put it in a class implementing ICommand and call the registerCommands method from ExecutorHandler supplying the class instance. You can put the parser method in the same class as your command methods. 
+
+h6. "Vararg" arguments
+
+Some commands may have any number of arguments.
+Here is an example of a command that may have any number of arguments. It'll broadcast a message.
+<code>/broadcast Hello players! This command was made using teej's library!</code>
+
+Here is what the command method would look like
+<pre><code>        @Executable(command = "broadcast @...")
+	public boolean broadcast(CommandSender sender, String message)
+	{
+		Bukkit.broadcastMessage(ChatColor.GOLD + message);
+		return true;
+	}
+</code></pre>
+# The "vararg" argument is defined as *@...*
+# Each defined command can have a maximum of 1 vararg. 
+# The vararg that is associated with the Object passed in the method parameters must be an array. String is the only exception. If it is not a String array, each String element in the array will be concatenated together with a space in-between each String element.
