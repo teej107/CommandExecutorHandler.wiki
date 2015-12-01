@@ -108,4 +108,7 @@ Here is what the command method would look like
 </code></pre>
 # The "vararg" argument is defined as *@...*
 # Each defined command can have a maximum of 1 vararg. 
-# The vararg that is associated with the Object passed in the method parameters must be an array. String is the only exception. If it is not a String array, each String element in the array will be concatenated together with a space in-between each String element.
+# The vararg that is associated with the Object passed in the method parameters must be an array. String is the only exception. If it is not a String array, each String element in the array will be concatenated together with a space in-between each String element. <pre><code>@Executable(command = "kick @...")
+public boolean kick(CommandSender sender, Player[] playerArray)...</code></pre>
+
+More examples can be found "here":https://github.com/teej107/CommandExecutorHandler/blob/master/CommandFactoryTestPlugin/src/CommandPlugin.java.
